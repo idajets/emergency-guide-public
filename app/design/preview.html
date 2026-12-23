@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emergency Guide · design preview v1</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* preview-only chrome */
+  body.gallery{background:#c9d1da;padding:32px;font-family:var(--ea-font)}
+  .gallery h1.ptitle{margin:0 0 4px;font-size:28px}.gallery p.psub{margin:0 0 24px;color:#3f4b59}
+  .frames{display:flex;flex-wrap:wrap;gap:32px}
+  .frame{width:412px}.frame figcaption{margin:0 0 8px;font-weight:700;color:#0e1722}
+  .phone{width:412px;height:915px;border-radius:36px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);transform:translateZ(0);position:relative}
+  .phone>.ea-screen{height:100%;overflow:auto}
+  body.single{background:var(--bg)}
+  body.single .phone{width:100vw;height:100vh;border-radius:0;box-shadow:none}
+  .sb{display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 20px;font-size:13px;font-weight:700;color:var(--text)}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:32px;max-width:900px}
+  .sw{border-radius:12px;padding:10px;font-size:12px;font-weight:700;min-height:64px}
+</style>
+</head>
+<body class="ea">
+<script src="icons.js"></script>
+<div id="root"></div>
+<script>
+(function () {
+  function ic(n, cls) { return '<svg class="ea-ic ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+  var footer = '<a class="ea-112" href="tel:112">' + ic('phone', 'sm') + '<span>In an emergency call <b>112</b></span></a>';
+  function statusbar() { return '<div class="sb"><span class="ea-num">08:41</span><span class="ea-row" style="gap:6px">' + ic('gps', 'sm') + ic('battery', 'sm') + '</span></div>'; }
+  function nav(on) {
+    var items = [['home', 'Home', 'home'], ['book', 'Guides', 'guides'], ['grid', 'Tools', 'tools'], ['pin', 'Map', 'map']];
+    return '<nav class="ea-nav" aria-label="Main">' + items.map(function (x) {
+      return '<a href="#' + x[2] + '" class="' + (x[2] === on ? 'on' : '') + '"' + (x[2] === on ? ' aria-current="page"' : '') + '><span class="pill">' + ic(x[0]) + '</span>' + x[1] + '</a>';
+    }).join('') + '</nav>';
+  }
+  function tile(hue, icon, t, s) {
+    return '<a class="ea-tile hue-' + hue + '" href="#"><span class="chip">' + ic(icon) + '</span><span><span class="t">' + t + '</span><span class="s">' + s + '</span></span></a>';
+  }
+
+  var screens = {
+    home: function () {
+      return '<div class="ea-screen">' + statusbar() +
+        '<header class="ea-appbar"><h1>Emergency Guide<span class="sub">Germany · 112 · works offline</span></h1>' +
+        '<button class="ea-iconbtn filled" aria-label="Search">' + ic('search') + '</button><button class="ea-iconbtn filled" aria-label="Settings">' + ic('settings') + '</button></header>' +
+        '<main class="ea-content" style="padding-top:4px">' +
+          '<div class="ea-status"><span class="ea-chip ok"><span class="ea-dot"></span>Offline ready</span><span class="ea-chip">' + ic('gps') + '±8 m</span><span class="ea-chip">' + ic('battery') + '64 %</span></div>' +
+          '<section class="ea-sos-card" aria-label="Emergency call">' +
+            '<a class="ea-sos" href="tel:112" aria-label="SOS: open the dialer with 112"><b>SOS</b><span>112</span></a>' +
+            '<div class="txt"><h2>Call for help</h2><p>Opens your phone dialer with 112 ready. You press call.</p><div class="hint">' + ic('phone', 'sm') + 'Never calls by itself</div></div>' +
+          '</section>' +
+          '<a class="ea-tile wide urgent hue-aid" href="#"><span class="chip">' + ic('heart') + '</span><span class="grow"><span class="t">First aid now</span><span class="s">Step by step: CPR, bleeding, choking</span></span>' + ic('next', 'ea-flip') + '</a>' +
+          '<div class="ea-grid">' +
+            tile('surv', 'house', 'Survival guides', 'Blackout, storm, flood') +
+            tile('tools', 'tool', 'Tools', 'Torch, compass, siren') +
+            tile('map', 'pin', 'Offline map', 'Hospitals, AEDs') +
+            tile('med', 'idcard', 'Medical ID', 'Allergies, medicines') +
+            tile('check', 'check', 'Checklists', 'Go-bag, supplies') +
+            tile('aid', 'clock', 'Casualty log', 'Times, observations') +
+          '</div>' + footer +
+        '</main>' + nav('home') + '</div>';
+    },
+    guide: function () {
+      return '<div class="ea-screen">' + statusbar() +
+        '<header class="ea-appbar"><button class="ea-iconbtn" aria-label="Back">' + ic('back', 'ea-flip') + '</button><h1>Severe bleeding<span class="sub">First aid · step 2 of 5</span></h1>' +
+        '<button class="ea-iconbtn filled" aria-label="Read aloud">' + ic('speaker') + '</button></header>' +
+        '<main class="ea-content" style="padding-top:4px">' +
+          '<div class="ea-progress" aria-label="Step 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>' +
+          '<article class="ea-step"><span class="k"><span class="n">2</span>Do this now</span>' +
+            '<h2>Press hard on the wound</h2>' +
+            '<div class="ea-figure" role="img" aria-label="Two hands pressing a cloth firmly onto a wound on the forearm">' + bleedingSvg() + '</div>' +
+            '<p>Use a clean cloth, or your hand if you have nothing else. Press firmly and keep pressing.</p></article>' +
+          '<div class="ea-callout warn">' + ic('alert') + '<span><b>Blood soaking through?</b> Put more cloth on top and press harder. Do not lift the first layer.</span></div>' +
+          '<div class="ea-btn-row"><button class="ea-btn secondary lg">' + ic('back', 'ea-flip') + 'Back</button><button class="ea-btn primary lg">Next' + ic('next', 'ea-flip') + '</button></div>' +
+          footer +
+        '</main>' + nav('guides') + '</div>';
+    },
+    tool: function () {
+      return '<div class="ea-screen">' + statusbar() +
+        '<header class="ea-appbar"><button class="ea-iconbtn" aria-label="Back">' + ic('back', 'ea-flip') + '</button><h1>Compass &amp; position<span class="sub">On-device GPS · no network</span></h1>' +
+        '<button class="ea-iconbtn filled" aria-label="Torch">' + ic('torch') + '</button></header>' +
+        '<main class="ea-content" style="padding-top:4px">' +
+          '<section class="ea-card" style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center">' + dial(247) +
+            '<div class="ea-readout" style="align-items:flex-start"><span class="big">247°</span><span class="unit">West-southwest</span><span class="ea-chip ok" style="margin-top:8px"><span class="ea-dot"></span>Calibrated</span></div></section>' +
+          '<section class="ea-card"><dl class="ea-kv">' +
+            '<dt>Lat</dt><dd>52.520008° N</dd><dt>Lon</dt><dd>13.404954° E</dd>' +
+            '<dt>DMS</dt><dd style="font-size:var(--fs-md)">52°31′12.0″ N  13°24′17.8″ E</dd>' +
+            '<dt>Accuracy</dt><dd>±8 m <span style="color:var(--text-3);font-size:var(--fs-sm);font-weight:600">· GPS, 12 s ago</span></dd>' +
+            '<dt>Altitude</dt><dd>41 m</dd></dl></section>' +
+          '<div class="ea-btn-row"><button class="ea-btn secondary">' + ic('copy') + 'Copy</button><button class="ea-btn primary">' + ic('share') + 'Send by SMS</button></div>' +
+          '<div class="ea-callout info">' + ic('phone') + '<span>If 112 asks where you are, read out the <b>Lat</b> and <b>Lon</b> numbers.</span></div>' +
+          footer +
+        '</main>' + nav('tools') + '</div>';
+    }
+  };
+
+  function dial(h) {
+    var t = '';
+    for (var i = 0; i < 72; i++) { var a = i * 5, long = a % 30 === 0; t += '<line x1="75" y1="' + (long ? 9 : 12) + '" x2="75" y2="18" transform="rotate(' + a + ' 75 75)" stroke="var(--' + (long ? 'text-2' : 'line-strong') + ')" stroke-width="' + (long ? 2.5 : 1.5) + '"/>'; }
+    var L = [['N', 0], ['E', 90], ['S', 180], ['W', 270]].map(function (x) {
+      return '<text x="75" y="36" transform="rotate(' + x[1] + ' 75 75)" text-anchor="middle" font-size="15" font-weight="800" fill="' + (x[0] === 'N' ? 'var(--sos)' : 'var(--text)') + '">' + x[0] + '</text>';
+    }).join('');
+    return '<svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="Compass heading ' + h + ' degrees">' +
+      '<circle cx="75" cy="75" r="72" fill="var(--surface-2)"/><g transform="rotate(' + (-h) + ' 75 75)">' + t + L +
+      '<path d="M75 44 83 75H67z" fill="var(--sos)"/><path d="M75 106 83 75H67z" fill="var(--text-3)"/></g><circle cx="75" cy="75" r="6" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/>' +
+      
+      '<path d="M75 0v10" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/></svg>';
+  }
+  function bleedingSvg() {
+    return '<svg viewBox="0 0 320 180" aria-hidden="true">' +
+      '<rect x="10" y="98" width="300" height="56" rx="28" fill="color-mix(in srgb,var(--c-surv) 30%,var(--surface))"/>' +
+      '<rect x="112" y="86" width="96" height="30" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2"/>' +
+      '<circle cx="160" cy="124" r="7" fill="var(--c-aid)" opacity=".7"/>' +
+      '<path d="M104 86c0-26 10-42 30-44l20-2c10 0 14 6 14 14v32z" fill="var(--c-tools-soft)" stroke="var(--c-tools)" stroke-width="3"/>' +
+      '<path d="M216 86c0-26-10-42-30-44l-20-2c-10 0-14 6-14 14v32z" fill="var(--c-tools-soft)" stroke="var(--c-tools)" stroke-width="3"/>' +
+      '<g stroke="var(--c-aid)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M160 8v20M150 20l10 10 10-10"/></g></svg>';
+  }
+
+  var q = new URLSearchParams(location.search), root = document.getElementById('root');
+  if (q.get('screen')) {
+    document.documentElement.setAttribute('data-theme', q.get('theme') || 'light');
+    document.body.classList.add('single');
+    if (q.get('still')) document.head.insertAdjacentHTML('beforeend', '<style>*,*::before,*::after{animation:none!important;transition:none!important}</style>');
+    root.innerHTML = '<div class="phone">' + screens[q.get('screen')]() + '</div>';
+  } else {
+    document.body.classList.add('gallery');
+    var out = '<h1 class="ptitle">Emergency Guide · design preview v1</h1><p class="psub">Calm, high contrast, 48–64 px touch targets, light and dark. Static mock: buttons are not wired up yet.</p><div class="frames">';
+    [['home', 'light'], ['home', 'dark'], ['guide', 'light'], ['guide', 'dark'], ['tool', 'light'], ['tool', 'dark']].forEach(function (f) {
+      out += '<figure class="frame" style="margin:0"><figcaption>' + f[0] + ' · ' + f[1] + '</figcaption><div class="phone" data-theme="' + f[1] + '">' + screens[f[0]]() + '</div></figure>';
+    });
+    out += '</div><div class="swatches">' + ['sos', 'primary', 'ok', 'warn', 'c-med', 'c-check'].map(function (c) { return '<div class="sw" style="background:var(--' + c + ');color:#fff">--' + c + '</div>'; }).join('') + '</div>';
+    root.innerHTML = out;
+  }
+})();
+</script>
+</body>
+</html>

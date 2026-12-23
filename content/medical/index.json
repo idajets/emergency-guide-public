@@ -1,0 +1,222 @@
+{
+  "category": "medical",
+  "title": "Medical and first aid",
+  "pages": [
+    {
+      "id": "cpr",
+      "title": "CPR (adult, child, baby)",
+      "category": "medical",
+      "summary": "Unresponsive and not breathing normally? Start CPR now.",
+      "tags": [
+        "cpr",
+        "resuscitation",
+        "not breathing",
+        "cardiac arrest",
+        "heart",
+        "aed",
+        "defibrillator",
+        "wiederbelebung",
+        "herzdruckmassage"
+      ],
+      "file": "medical/cpr.md",
+      "order": 1,
+      "title_de": "Herz-Lungen-Wiederbelebung (Erwachsene, Kinder, Babys)"
+    },
+    {
+      "id": "recovery-position",
+      "title": "Recovery position",
+      "category": "medical",
+      "summary": "For someone unresponsive but breathing normally.",
+      "tags": [
+        "recovery position",
+        "unconscious",
+        "unresponsive",
+        "breathing",
+        "stabile seitenlage"
+      ],
+      "file": "medical/recovery-position.md",
+      "order": 2,
+      "title_de": "Stabile Seitenlage"
+    },
+    {
+      "id": "choking",
+      "title": "Choking",
+      "category": "medical",
+      "summary": "Can't speak, cough or breathe? Back blows, then thrusts.",
+      "tags": [
+        "choking",
+        "airway",
+        "heimlich",
+        "abdominal thrusts",
+        "back blows",
+        "ersticken",
+        "verschlucken"
+      ],
+      "file": "medical/choking.md",
+      "order": 3,
+      "title_de": "Ersticken (Fremdkörper in den Atemwegen)"
+    },
+    {
+      "id": "bleeding",
+      "title": "Severe bleeding",
+      "category": "medical",
+      "summary": "Press hard on the wound and keep pressing.",
+      "tags": [
+        "bleeding",
+        "blood",
+        "wound",
+        "tourniquet",
+        "haemorrhage",
+        "hemorrhage",
+        "blutung",
+        "druckverband"
+      ],
+      "file": "medical/bleeding.md",
+      "order": 4,
+      "title_de": "Starke Blutungen"
+    },
+    {
+      "id": "burns",
+      "title": "Burns and scalds",
+      "category": "medical",
+      "summary": "Cool with running water for 20 minutes.",
+      "tags": [
+        "burns",
+        "burn",
+        "scald",
+        "fire",
+        "chemical burn",
+        "electrical burn",
+        "verbrennung",
+        "verbrühung"
+      ],
+      "file": "medical/burns.md",
+      "order": 5,
+      "title_de": "Verbrennungen und Verbrühungen"
+    },
+    {
+      "id": "fractures",
+      "title": "Fractures, sprains and dislocations",
+      "category": "medical",
+      "summary": "Keep it still and supported.",
+      "tags": [
+        "fracture",
+        "broken bone",
+        "sprain",
+        "dislocation",
+        "splint",
+        "injury",
+        "knochenbruch",
+        "verstauchung"
+      ],
+      "file": "medical/fractures.md",
+      "order": 6,
+      "title_de": "Knochenbrüche, Verstauchungen und Verrenkungen"
+    },
+    {
+      "id": "shock",
+      "title": "Shock",
+      "category": "medical",
+      "summary": "Lie them down, keep them warm, call 112.",
+      "tags": [
+        "shock",
+        "circulation",
+        "pale",
+        "clammy",
+        "fainting",
+        "anaphylaxis",
+        "allergic reaction",
+        "schock",
+        "ohnmacht"
+      ],
+      "file": "medical/shock.md",
+      "order": 7,
+      "title_de": "Schock"
+    },
+    {
+      "id": "cold-and-heat",
+      "title": "Hypothermia, frostbite, heat exhaustion and heatstroke",
+      "category": "medical",
+      "summary": "Cold: warm slowly. Heatstroke: cool fast and call 112.",
+      "tags": [
+        "hypothermia",
+        "cold",
+        "frostbite",
+        "heatstroke",
+        "heat stroke",
+        "heat exhaustion",
+        "temperature",
+        "unterkühlung",
+        "hitzschlag",
+        "erfrierung"
+      ],
+      "file": "medical/cold-and-heat.md",
+      "order": 8,
+      "title_de": "Unterkühlung, Erfrierungen, Hitzeerschöpfung und Hitzschlag"
+    },
+    {
+      "id": "wound-care",
+      "title": "Minor wounds and infection",
+      "category": "medical",
+      "summary": "Clean, cover, and watch for infection.",
+      "tags": [
+        "wound",
+        "cut",
+        "graze",
+        "scrape",
+        "infection",
+        "tetanus",
+        "bite",
+        "splinter",
+        "wunde",
+        "schnittwunde",
+        "infektion"
+      ],
+      "file": "medical/wound-care.md",
+      "order": 9,
+      "title_de": "Kleine Wunden und Infektionen"
+    },
+    {
+      "id": "medicines-and-kit",
+      "title": "Medicines and first aid kit",
+      "category": "medical",
+      "summary": "What to keep at home for a crisis.",
+      "tags": [
+        "first aid kit",
+        "medical kit",
+        "medicines",
+        "medication",
+        "pharmacy",
+        "prescription",
+        "hausapotheke",
+        "verbandkasten",
+        "medikamente"
+      ],
+      "file": "medical/medicines-and-kit.md",
+      "order": 10,
+      "title_de": "Medikamente und Hausapotheke"
+    },
+    {
+      "id": "radiation-health",
+      "title": "Radiation exposure: health basics",
+      "category": "medical",
+      "summary": "Get inside, stay inside, stay tuned. Iodine only when told.",
+      "tags": [
+        "radiation",
+        "radiation sickness",
+        "nuclear",
+        "fallout",
+        "decontamination",
+        "potassium iodide",
+        "iodine",
+        "strahlung",
+        "jodtabletten",
+        "atom",
+        "dekontamination"
+      ],
+      "file": "medical/radiation-health.md",
+      "order": 11,
+      "title_de": "Strahlung: Gesundheit und Dekontamination"
+    }
+  ]
+}

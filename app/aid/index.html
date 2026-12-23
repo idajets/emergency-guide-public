@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F6F8">
+<title>First aid now</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="../design/components.css">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="aid.css">
+</head>
+<body class="ea">
+<header class="ea-appbar">
+  <a class="ea-iconbtn" id="a-home" href="../index.html" aria-label="Back"><svg class="ea-ic ea-flip" aria-hidden="true"><use href="#i-back"/></svg></a>
+  <h1 id="a-title">First aid now<span class="sub" id="a-sub"></span></h1>
+  <a class="ea-btn sos a-call" href="tel:112" data-dial="112"><svg class="ea-ic sm" aria-hidden="true"><use href="#i-phone"/></svg><span>112</span></a>
+</header>
+<main id="a-main" class="ea-content" tabindex="-1"></main>
+<noscript><p>Please enable JavaScript. In an emergency call 112.</p></noscript>
+<script src="../design/icons.js"></script>
+<script src="../native.js"></script>
+<script src="../i18n/i18n.js"></script>
+<script src="../i18n/en.js"></script>
+<script src="../i18n/de.js"></script>
+<script src="../data/countries.js"></script>
+<script src="../i18n/readiness.js"></script>
+<script src="../ui.js"></script>
+<script src="../readiness-core.js"></script>
+<script src="../offline.js"></script>
+<script src="../screens/log-store.js"></script>
+<script src="flows-medical.js"></script>
+<script src="flows-medical-2.js"></script>
+<script src="flows-survival.js"></script>
+<script src="flows-urgent.js"></script>
+<script src="aid.js"></script>
+</body>
+</html>

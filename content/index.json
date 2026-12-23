@@ -1,0 +1,685 @@
+{
+ "categories": [
+  {
+   "id": "medical",
+   "icon": "✚",
+   "order": 1,
+   "title": {
+    "en": "First aid",
+    "de": "Erste Hilfe"
+   }
+  },
+  {
+   "id": "nuclear",
+   "icon": "☢",
+   "order": 2,
+   "title": {
+    "en": "Nuclear & radiation",
+    "de": "Atom & Strahlung"
+   },
+   "pages": [
+    "nuclear-radiation",
+    "radiation-health"
+   ]
+  },
+  {
+   "id": "blackout",
+   "icon": "⚡",
+   "order": 3,
+   "title": {
+    "en": "Blackout & power",
+    "de": "Stromausfall"
+   },
+   "pages": [
+    "blackout-power"
+   ]
+  },
+  {
+   "id": "water-food",
+   "icon": "💧",
+   "order": 4,
+   "title": {
+    "en": "Water, food & hygiene",
+    "de": "Wasser, Essen & Hygiene"
+   },
+   "pages": [
+    "water",
+    "food",
+    "sanitation"
+   ]
+  },
+  {
+   "id": "shelter",
+   "icon": "🏠",
+   "order": 5,
+   "title": {
+    "en": "Shelter & heat",
+    "de": "Unterkunft & Wärme"
+   },
+   "pages": [
+    "shelter-heat"
+   ]
+  },
+  {
+   "id": "disasters",
+   "icon": "🌊",
+   "order": 6,
+   "title": {
+    "en": "Fire, flood, storm, quake, chemical",
+    "de": "Feuer, Flut, Sturm, Beben, Chemie"
+   },
+   "pages": [
+    "fire",
+    "flood",
+    "storm",
+    "earthquake",
+    "chemical"
+   ]
+  },
+  {
+   "id": "germany",
+   "icon": "🇩🇪",
+   "order": 7,
+   "title": {
+    "en": "Germany: numbers & warnings",
+    "de": "Deutschland: Notrufe & Warnungen"
+   },
+   "pages": [
+    "germany-quick-info"
+   ]
+  },
+  {
+   "id": "evacuate",
+   "icon": "🎒",
+   "order": 8,
+   "title": {
+    "en": "Evacuate & stay in touch",
+    "de": "Evakuierung & Kommunikation"
+   },
+   "pages": [
+    "evacuation",
+    "communication"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "emergency-numbers-de",
+   "title": "Notrufnummern und Warn-Apps",
+   "category": "germany",
+   "lang": "de",
+   "tags": "notruf 112 110 116117 nina warnung sirene",
+   "order": 1,
+   "translationOf": "germany-quick-info",
+   "source": "BBK (bbk.bund.de), Bundesnetzagentur",
+   "reviewed": "pending QA",
+   "file": "germany/emergency-numbers-de.md"
+  },
+  {
+   "id": "bleeding",
+   "title": "Severe bleeding",
+   "title_de": "Starke Blutungen",
+   "category": "medical",
+   "summary": "Press hard on the wound and keep pressing.",
+   "tags": [
+    "bleeding",
+    "blood",
+    "wound",
+    "tourniquet",
+    "haemorrhage",
+    "hemorrhage",
+    "blutung",
+    "druckverband"
+   ],
+   "order": 4,
+   "lang": "en",
+   "file": "medical/bleeding.md"
+  },
+  {
+   "id": "burns",
+   "title": "Burns and scalds",
+   "title_de": "Verbrennungen und Verbrühungen",
+   "category": "medical",
+   "summary": "Cool with running water for 20 minutes.",
+   "tags": [
+    "burns",
+    "burn",
+    "scald",
+    "fire",
+    "chemical burn",
+    "electrical burn",
+    "verbrennung",
+    "verbrühung"
+   ],
+   "order": 5,
+   "lang": "en",
+   "file": "medical/burns.md"
+  },
+  {
+   "id": "choking",
+   "title": "Choking",
+   "title_de": "Ersticken (Fremdkörper in den Atemwegen)",
+   "category": "medical",
+   "summary": "Can't speak, cough or breathe? Back blows, then thrusts.",
+   "tags": [
+    "choking",
+    "airway",
+    "heimlich",
+    "abdominal thrusts",
+    "back blows",
+    "ersticken",
+    "verschlucken"
+   ],
+   "order": 3,
+   "lang": "en",
+   "file": "medical/choking.md"
+  },
+  {
+   "id": "cold-and-heat",
+   "title": "Hypothermia, frostbite, heat exhaustion and heatstroke",
+   "title_de": "Unterkühlung, Erfrierungen, Hitzeerschöpfung und Hitzschlag",
+   "category": "medical",
+   "summary": "Cold: warm slowly. Heatstroke: cool fast and call 112.",
+   "tags": [
+    "hypothermia",
+    "cold",
+    "frostbite",
+    "heatstroke",
+    "heat stroke",
+    "heat exhaustion",
+    "temperature",
+    "unterkühlung",
+    "hitzschlag",
+    "erfrierung"
+   ],
+   "order": 8,
+   "lang": "en",
+   "file": "medical/cold-and-heat.md"
+  },
+  {
+   "id": "cpr",
+   "title": "CPR (adult, child, baby)",
+   "title_de": "Herz-Lungen-Wiederbelebung (Erwachsene, Kinder, Babys)",
+   "category": "medical",
+   "summary": "Unresponsive and not breathing normally? Start CPR now.",
+   "tags": [
+    "cpr",
+    "resuscitation",
+    "not breathing",
+    "cardiac arrest",
+    "heart",
+    "aed",
+    "defibrillator",
+    "wiederbelebung",
+    "herzdruckmassage"
+   ],
+   "order": 1,
+   "lang": "en",
+   "file": "medical/cpr.md"
+  },
+  {
+   "id": "fractures",
+   "title": "Fractures, sprains and dislocations",
+   "title_de": "Knochenbrüche, Verstauchungen und Verrenkungen",
+   "category": "medical",
+   "summary": "Keep it still and supported.",
+   "tags": [
+    "fracture",
+    "broken bone",
+    "sprain",
+    "dislocation",
+    "splint",
+    "injury",
+    "knochenbruch",
+    "verstauchung"
+   ],
+   "order": 6,
+   "lang": "en",
+   "file": "medical/fractures.md"
+  },
+  {
+   "id": "heart-attack",
+   "title": "Possible heart attack",
+   "title_de": "Möglicher Herzinfarkt",
+   "category": "medical",
+   "summary": "Chest pressure or unexplained breathlessness: do not wait.",
+   "tags": [
+    "heart attack",
+    "chest pain",
+    "chest pressure",
+    "herzinfarkt"
+   ],
+   "order": 6,
+   "lang": "en",
+   "file": "medical/heart-attack.md"
+  },
+  {
+   "id": "medicines-and-kit",
+   "title": "Medicines and first aid kit",
+   "title_de": "Medikamente und Hausapotheke",
+   "category": "medical",
+   "summary": "What to keep at home for a crisis.",
+   "tags": [
+    "first aid kit",
+    "medical kit",
+    "medicines",
+    "medication",
+    "pharmacy",
+    "prescription",
+    "hausapotheke",
+    "verbandkasten",
+    "medikamente"
+   ],
+   "order": 10,
+   "lang": "en",
+   "file": "medical/medicines-and-kit.md"
+  },
+  {
+   "id": "radiation-health",
+   "title": "Radiation exposure: health basics",
+   "title_de": "Strahlung: Gesundheit und Dekontamination",
+   "category": "medical",
+   "summary": "Get inside, stay inside, stay tuned. Iodine only when told.",
+   "tags": [
+    "radiation",
+    "radiation sickness",
+    "nuclear",
+    "fallout",
+    "decontamination",
+    "potassium iodide",
+    "iodine",
+    "strahlung",
+    "jodtabletten",
+    "atom",
+    "dekontamination"
+   ],
+   "order": 11,
+   "lang": "en",
+   "file": "medical/radiation-health.md"
+  },
+  {
+   "id": "recovery-position",
+   "title": "Recovery position",
+   "title_de": "Stabile Seitenlage",
+   "category": "medical",
+   "summary": "For someone unresponsive but breathing normally.",
+   "tags": [
+    "recovery position",
+    "unconscious",
+    "unresponsive",
+    "breathing",
+    "stabile seitenlage"
+   ],
+   "order": 2,
+   "lang": "en",
+   "file": "medical/recovery-position.md"
+  },
+  {
+   "id": "seizure",
+   "title": "Seizures",
+   "title_de": "Krampfanfälle",
+   "category": "medical",
+   "summary": "Protect the head, time the seizure and put nothing in the mouth.",
+   "tags": [
+    "seizure",
+    "epilepsy",
+    "convulsions",
+    "krampfanfall"
+   ],
+   "order": 6,
+   "lang": "en",
+   "file": "medical/seizure.md"
+  },
+  {
+   "id": "shock",
+   "title": "Shock",
+   "title_de": "Schock",
+   "category": "medical",
+   "summary": "Lie them down, keep them warm, call 112.",
+   "tags": [
+    "shock",
+    "circulation",
+    "pale",
+    "clammy",
+    "fainting",
+    "anaphylaxis",
+    "allergic reaction",
+    "schock",
+    "ohnmacht"
+   ],
+   "order": 7,
+   "lang": "en",
+   "file": "medical/shock.md"
+  },
+  {
+   "id": "stroke",
+   "title": "Possible stroke",
+   "title_de": "Möglicher Schlaganfall",
+   "category": "medical",
+   "summary": "Sudden face, arm or speech changes: call for help now.",
+   "tags": [
+    "stroke",
+    "FAST",
+    "face",
+    "speech",
+    "schlaganfall"
+   ],
+   "order": 6,
+   "lang": "en",
+   "file": "medical/stroke.md"
+  },
+  {
+   "id": "wound-care",
+   "title": "Minor wounds and infection",
+   "title_de": "Kleine Wunden und Infektionen",
+   "category": "medical",
+   "summary": "Clean, cover, and watch for infection.",
+   "tags": [
+    "wound",
+    "cut",
+    "graze",
+    "scrape",
+    "infection",
+    "tetanus",
+    "bite",
+    "splinter",
+    "wunde",
+    "schnittwunde",
+    "infektion"
+   ],
+   "order": 9,
+   "lang": "en",
+   "file": "medical/wound-care.md"
+  },
+  {
+   "id": "blackout-power",
+   "title": "Blackout and power",
+   "title_de": "Stromausfall",
+   "category": "survival",
+   "tags": [
+    "blackout",
+    "power cut",
+    "generator",
+    "carbon monoxide",
+    "battery",
+    "solar",
+    "powerbank",
+    "stromausfall",
+    "notstrom"
+   ],
+   "summary": "What to do in a power cut, how to use generators safely, and how to keep devices charged.",
+   "lang": "en",
+   "file": "survival/blackout-power.md"
+  },
+  {
+   "id": "chemical",
+   "title": "Chemical incidents and toxic smoke",
+   "title_de": "Chemieunfall und giftiger Rauch",
+   "category": "survival",
+   "tags": [
+    "chemical",
+    "toxic",
+    "gas",
+    "smoke",
+    "leak",
+    "hazmat",
+    "shelter in place",
+    "chemie",
+    "gefahrstoff",
+    "rauch",
+    "gas"
+   ],
+   "summary": "What to do when there's a chemical leak or large fire with toxic smoke nearby.",
+   "order": 14,
+   "lang": "en",
+   "file": "survival/chemical.md"
+  },
+  {
+   "id": "communication",
+   "title": "Staying in touch when networks are down",
+   "title_de": "Erreichbar bleiben, wenn die Netze ausfallen",
+   "category": "survival",
+   "tags": [
+    "communication",
+    "phone",
+    "network",
+    "sms",
+    "text",
+    "radio",
+    "contact",
+    "emergency call",
+    "kommunikation",
+    "handy",
+    "netz",
+    "funk"
+   ],
+   "summary": "How to reach help and family when calls fail, and how to get official information.",
+   "order": 13,
+   "lang": "en",
+   "file": "survival/communication.md"
+  },
+  {
+   "id": "earthquake",
+   "title": "Earthquake",
+   "title_de": "Erdbeben",
+   "category": "survival",
+   "tags": [
+    "earthquake",
+    "quake",
+    "aftershock",
+    "drop cover hold on",
+    "erdbeben",
+    "nachbeben"
+   ],
+   "summary": "Drop, cover and hold on. What to do during and after an earthquake.",
+   "lang": "en",
+   "file": "survival/earthquake.md"
+  },
+  {
+   "id": "evacuation",
+   "title": "Evacuating your home",
+   "title_de": "Evakuierung",
+   "category": "survival",
+   "tags": [
+    "evacuation",
+    "leave",
+    "evacuate",
+    "go bag",
+    "emergency bag",
+    "documents",
+    "pets",
+    "evakuierung",
+    "notgepäck",
+    "dokumente"
+   ],
+   "summary": "When and how to leave safely, and what to take with you.",
+   "order": 12,
+   "lang": "en",
+   "file": "survival/evacuation.md"
+  },
+  {
+   "id": "fire",
+   "title": "Fire",
+   "title_de": "Brand",
+   "category": "survival",
+   "tags": [
+    "fire",
+    "smoke",
+    "house fire",
+    "wildfire",
+    "burn",
+    "smoke alarm",
+    "feuer",
+    "brand",
+    "rauchmelder"
+   ],
+   "summary": "Get out, stay out, call 112. What to do in a house fire and when a wildfire is near.",
+   "lang": "en",
+   "file": "survival/fire.md"
+  },
+  {
+   "id": "flood",
+   "title": "Flood",
+   "title_de": "Hochwasser",
+   "category": "survival",
+   "tags": [
+    "flood",
+    "flooding",
+    "water",
+    "heavy rain",
+    "evacuation",
+    "hochwasser",
+    "starkregen",
+    "überschwemmung"
+   ],
+   "summary": "Get to higher ground, never walk or drive through floodwater, and stay safe after the water goes down.",
+   "lang": "en",
+   "file": "survival/flood.md"
+  },
+  {
+   "id": "food",
+   "title": "Food storage and cooking without power",
+   "title_de": "Lebensmittelvorrat und Kochen ohne Strom",
+   "category": "survival",
+   "tags": [
+    "food",
+    "storage",
+    "fridge",
+    "freezer",
+    "cooking",
+    "stove",
+    "lebensmittel",
+    "vorrat"
+   ],
+   "summary": "What food to keep, how long the fridge stays safe in a blackout, and how to cook safely without power.",
+   "lang": "en",
+   "file": "survival/food.md"
+  },
+  {
+   "id": "germany-quick-info",
+   "title": "Germany emergency numbers and warnings",
+   "title_de": "Notrufnummern und Warnungen in Deutschland",
+   "category": "survival",
+   "tags": [
+    "germany",
+    "deutschland",
+    "112",
+    "110",
+    "numbers",
+    "notruf",
+    "siren",
+    "sirene",
+    "NINA",
+    "BBK",
+    "warning"
+   ],
+   "summary": "Emergency numbers, siren signals and official warning sources in Germany.",
+   "lang": "en",
+   "file": "survival/germany-quick-info.md"
+  },
+  {
+   "id": "nuclear-radiation",
+   "title": "Nuclear and radiation emergencies",
+   "title_de": "Atomarer und radiologischer Notfall",
+   "category": "survival",
+   "tags": [
+    "nuclear",
+    "radiation",
+    "fallout",
+    "shelter",
+    "iodine",
+    "potassium iodide",
+    "KI",
+    "decontamination",
+    "atom",
+    "strahlung",
+    "jod"
+   ],
+   "summary": "Get inside, stay inside, stay tuned. How to shelter, when iodine tablets help, and how to clean off contamination.",
+   "lang": "en",
+   "file": "survival/nuclear-radiation.md"
+  },
+  {
+   "id": "sanitation",
+   "title": "Toilets and hygiene without water",
+   "title_de": "Toilette und Hygiene ohne Wasser",
+   "category": "survival",
+   "tags": [
+    "toilet",
+    "sanitation",
+    "hygiene",
+    "handwashing",
+    "waste",
+    "bucket toilet",
+    "toilette",
+    "hygiene",
+    "notfalltoilette"
+   ],
+   "summary": "How to make an emergency toilet, keep clean and stop illness spreading when water or sewers fail.",
+   "order": 11,
+   "lang": "en",
+   "file": "survival/sanitation.md"
+  },
+  {
+   "id": "shelter-heat",
+   "title": "Shelter and staying warm",
+   "title_de": "Unterkunft und Wärme",
+   "category": "survival",
+   "tags": [
+    "heat",
+    "cold",
+    "winter",
+    "shelter",
+    "warm",
+    "heating",
+    "carbon monoxide",
+    "kälte",
+    "heizung"
+   ],
+   "summary": "How to keep your home and yourself warm without heating, and the dangers to avoid.",
+   "lang": "en",
+   "file": "survival/shelter-heat.md"
+  },
+  {
+   "id": "storm",
+   "title": "Storms, thunderstorms and heat",
+   "title_de": "Sturm, Gewitter und Hitze",
+   "category": "survival",
+   "tags": [
+    "storm",
+    "wind",
+    "thunderstorm",
+    "lightning",
+    "hail",
+    "heatwave",
+    "heat",
+    "sturm",
+    "unwetter",
+    "gewitter",
+    "hitze"
+   ],
+   "summary": "Staying safe in high winds, lightning and heatwaves.",
+   "lang": "en",
+   "file": "survival/storm.md"
+  },
+  {
+   "id": "water",
+   "title": "Water storage and purification",
+   "title_de": "Wasservorrat und Wasseraufbereitung",
+   "category": "survival",
+   "tags": [
+    "water",
+    "drinking",
+    "boil",
+    "bleach",
+    "purification",
+    "storage",
+    "wasser",
+    "trinkwasser"
+   ],
+   "summary": "How much water to store, and how to make water safe to drink without mains supply.",
+   "lang": "en",
+   "file": "survival/water.md"
+  }
+ ]
+}

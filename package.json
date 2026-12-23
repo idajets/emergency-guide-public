@@ -1,0 +1,1 @@
+{"name":"emergency-guide-quality","version":"0.6.0","private":true,"scripts":{"test":"node scripts/test.cjs","test:unit":"node --test qa/*.test.cjs"},"devDependencies":{"playwright-core":"1.58.1"},"engines":{"node":">=22"}}

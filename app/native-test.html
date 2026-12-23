@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native bridge test</title>
+<link rel="stylesheet" href="design/tokens.css"><link rel="stylesheet" href="design/components.css">
+<style>pre{white-space:pre-wrap;word-break:break-all;font-size:12px;margin:0;max-height:40vh;overflow:auto}.ea-btn{min-height:48px;font-size:15px;padding:0 12px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}</style>
+</head><body class="ea"><div class="ea-screen"><header class="ea-appbar"><a class="ea-iconbtn" href="index.html" aria-label="Back">&lsaquo;</a><h1>Native bridge test<span class="sub">Developer page · EANative</span></h1></header>
+<main class="ea-content" style="padding-bottom:24px">
+<section class="ea-card"><b>Capabilities</b><pre id="caps"></pre></section>
+<div class="g" id="btns"></div>
+<section class="ea-card"><b>Events</b> <button class="ea-btn ghost" id="clr">clear</button><pre id="log"></pre></section>
+<a class="ea-112" href="tel:112">In an emergency call <b>112</b></a>
+</main></div>
+<script src="native.js"></script>
+<script>
+var N = EANative, log = document.getElementById('log'), last = {};
+document.getElementById('caps').textContent = JSON.stringify(N.capabilities(), null, 1);
+function out(ev, d) { var now = Date.now(); if (ev !== 'fallCandidate' && last[ev] && now - last[ev] < 700) return; last[ev] = now; log.textContent = new Date().toLocaleTimeString() + ' ' + ev + ' ' + JSON.stringify(d) + '\n' + log.textContent.slice(0, 4000); }
+['compass', 'location', 'locationStatus', 'pressure', 'motion', 'fallCandidate', 'steps', 'battery', 'strobe', 'resume'].forEach(function (e) { N.on(e, function (d) { out(e, d); }); });
+var on = {};
+function tog(k, start, stop) { on[k] = !on[k]; var r = on[k] ? start() : stop(); out(k, { on: on[k], result: r }); }
+var B = [
+  ['Compass', function () { tog('compass', N.startCompass, N.stopCompass); }],
+  ['GPS', function () { on.gps = !on.gps; (on.gps ? N.startGps() : Promise.resolve(N.stopGps())).then(function (r) { out('gps', { on: on.gps, result: r, status: N.locationStatus(), last: N.lastLocation() }); }); }],
+  ['Torch', function () { on.torch = !on.torch; N.torch(on.torch).then(function (r) { out('torch', { on: on.torch, ok: r }); }); }],
+  ['SOS strobe', function () { tog('sos', function () { return N.strobeSos(250); }, N.stopStrobe); }],
+  ['Vibrate SOS', function () { N.vibrate([200, 200, 200, 200, 200, 600, 600, 200, 600, 200, 600, 600, 200, 200, 200, 200, 200]); }],
+  ['Vibrate 110/min', function () { tog('vib', function () { return N.vibrateLoop([60, 485], 0); }, function () { return N.vibrate([]); }); }],
+  ['Barometer', function () { tog('baro', N.startBarometer, N.stopBarometer); }],
+  ['Motion 5 Hz', function () { tog('motion', function () { return N.startMotion(5); }, N.stopMotion); }],
+  ['Fall detect', function () { tog('fall', function () { return N.startFallDetection(); }, N.stopFallDetection); }],
+  ['Steps', function () { on.steps = !on.steps; (on.steps ? N.startSteps() : Promise.resolve(N.stopSteps())).then(function (r) { out('steps', { on: on.steps, r: r }); }); }],
+  ['Battery', function () { N.battery().then(function (b) { out('battery', b); }); N.watchBattery(true); }],
+  ['Keep awake', function () { on.awake = !on.awake; N.keepScreenOn(on.awake); out('keepScreenOn', on.awake); }],
+  ['Dial 112', function () { out('dial', N.dial('112')); }],
+  ['SMS position', function () { var l = N.lastLocation(); out('sms', N.sms('', l ? 'My position: ' + l.lat.toFixed(6) + ', ' + l.lon.toFixed(6) + ' (±' + Math.round(l.accuracy) + ' m)' : 'My position is unknown')); }],
+  ['Copy position', function () { var l = N.lastLocation(); N.copy(l ? l.lat.toFixed(6) + ', ' + l.lon.toFixed(6) : '').then(function (r) { out('copy', r); }); }],
+  ['Asset range', function () { var p = 'app/index.html'; out('assetSize', N.assetSize(p)); fetch(N.assetUrl(p), { headers: { Range: 'bytes=0-15' } }).then(function (r) { out('fetchRange', { status: r.status, range: r.headers.get('Content-Range') }); return r.text(); }).then(function (t) { out('bytes', t); }).catch(function (e) { out('fetchRange', String(e)); }); }],
+  ['Location settings', function () { out('settings', N.openSettings('location')); }]
+];
+var host = document.getElementById('btns');
+B.forEach(function (b) { var x = document.createElement('button'); x.className = 'ea-btn secondary'; x.textContent = b[0]; x.onclick = b[1]; host.appendChild(x); });
+document.getElementById('clr').onclick = function () { log.textContent = ''; };
+</script></body></html>

@@ -1,0 +1,195 @@
+{
+  "section": "survival",
+  "pages": [
+    {
+      "id": "germany-quick-info",
+      "title": "Germany emergency numbers and warnings",
+      "title_de": "Notrufnummern und Warnungen in Deutschland",
+      "category": "survival",
+      "tags": [
+        "germany",
+        "deutschland",
+        "112",
+        "110",
+        "numbers",
+        "notruf",
+        "siren",
+        "sirene",
+        "NINA",
+        "BBK",
+        "warning"
+      ],
+      "summary": "Emergency numbers, siren signals and official warning sources in Germany.",
+      "file": "germany-quick-info.md"
+    },
+    {
+      "id": "water",
+      "title": "Water storage and purification",
+      "title_de": "Wasservorrat und Wasseraufbereitung",
+      "category": "survival",
+      "tags": [
+        "water",
+        "drinking",
+        "boil",
+        "bleach",
+        "purification",
+        "storage",
+        "wasser",
+        "trinkwasser"
+      ],
+      "summary": "How much water to store, and how to make water safe to drink without mains supply.",
+      "file": "water.md"
+    },
+    {
+      "id": "food",
+      "title": "Food storage and cooking without power",
+      "title_de": "Lebensmittelvorrat und Kochen ohne Strom",
+      "category": "survival",
+      "tags": [
+        "food",
+        "storage",
+        "fridge",
+        "freezer",
+        "cooking",
+        "stove",
+        "lebensmittel",
+        "vorrat"
+      ],
+      "summary": "What food to keep, how long the fridge stays safe in a blackout, and how to cook safely without power.",
+      "file": "food.md"
+    },
+    {
+      "id": "shelter-heat",
+      "title": "Shelter and staying warm",
+      "title_de": "Unterkunft und Wärme",
+      "category": "survival",
+      "tags": [
+        "heat",
+        "cold",
+        "winter",
+        "shelter",
+        "warm",
+        "heating",
+        "carbon monoxide",
+        "kälte",
+        "heizung"
+      ],
+      "summary": "How to keep your home and yourself warm without heating, and the dangers to avoid.",
+      "file": "shelter-heat.md"
+    },
+    {
+      "id": "blackout-power",
+      "title": "Blackout and power",
+      "title_de": "Stromausfall",
+      "category": "survival",
+      "tags": [
+        "blackout",
+        "power cut",
+        "generator",
+        "carbon monoxide",
+        "battery",
+        "solar",
+        "powerbank",
+        "stromausfall",
+        "notstrom"
+      ],
+      "summary": "What to do in a power cut, how to use generators safely, and how to keep devices charged.",
+      "file": "blackout-power.md"
+    },
+    {
+      "id": "nuclear-radiation",
+      "title": "Nuclear and radiation emergencies",
+      "title_de": "Atomarer und radiologischer Notfall",
+      "category": "survival",
+      "tags": [
+        "nuclear",
+        "radiation",
+        "fallout",
+        "shelter",
+        "iodine",
+        "potassium iodide",
+        "KI",
+        "decontamination",
+        "atom",
+        "strahlung",
+        "jod"
+      ],
+      "summary": "Get inside, stay inside, stay tuned. How to shelter, when iodine tablets help, and how to clean off contamination.",
+      "file": "nuclear-radiation.md"
+    },
+    {
+      "id": "fire",
+      "title": "Fire",
+      "title_de": "Brand",
+      "category": "survival",
+      "tags": [
+        "fire",
+        "smoke",
+        "house fire",
+        "wildfire",
+        "burn",
+        "smoke alarm",
+        "feuer",
+        "brand",
+        "rauchmelder"
+      ],
+      "summary": "Get out, stay out, call 112. What to do in a house fire and when a wildfire is near.",
+      "file": "fire.md"
+    },
+    {
+      "id": "flood",
+      "title": "Flood",
+      "title_de": "Hochwasser",
+      "category": "survival",
+      "tags": [
+        "flood",
+        "flooding",
+        "water",
+        "heavy rain",
+        "evacuation",
+        "hochwasser",
+        "starkregen",
+        "überschwemmung"
+      ],
+      "summary": "Get to higher ground, never walk or drive through floodwater, and stay safe after the water goes down.",
+      "file": "flood.md"
+    },
+    {
+      "id": "earthquake",
+      "title": "Earthquake",
+      "title_de": "Erdbeben",
+      "category": "survival",
+      "tags": [
+        "earthquake",
+        "quake",
+        "aftershock",
+        "drop cover hold on",
+        "erdbeben",
+        "nachbeben"
+      ],
+      "summary": "Drop, cover and hold on. What to do during and after an earthquake.",
+      "file": "earthquake.md"
+    },
+    {
+      "id": "storm",
+      "title": "Storms, thunderstorms and heat",
+      "title_de": "Sturm, Gewitter und Hitze",
+      "category": "survival",
+      "tags": [
+        "storm",
+        "wind",
+        "thunderstorm",
+        "lightning",
+        "hail",
+        "heatwave",
+        "heat",
+        "sturm",
+        "unwetter",
+        "gewitter",
+        "hitze"
+      ],
+      "summary": "Staying safe in high winds, lightning and heatwaves.",
+      "file": "storm.md"
+    }
+  ]
+}

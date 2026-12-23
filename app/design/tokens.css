@@ -1,0 +1,73 @@
+/* Emergency Guide design tokens (v1). Calm, high contrast, big targets.
+   Theme: html[data-theme="light"|"dark"]; without the attribute, follows the system setting.
+   Text scale: set --ea-scale on :root (1 = default, 1.25 = large text). */
+@font-face{font-family:"EA Inter";src:url("fonts/Inter-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+
+:root,[data-theme="light"]{
+  --ea-scale:1;
+  --ea-font:"EA Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  /* type scale (rem, 1rem = 16px x scale) */
+  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-md:1.0625rem; --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-2xl:2rem; --fs-3xl:2.75rem; --fs-hero:4rem;
+  --lh-tight:1.15; --lh-body:1.5;
+  /* spacing (4px grid) */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  /* shape */
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:28px; --r-pill:999px;
+  /* touch targets: never below 48px, primary actions 56-64px */
+  --hit-min:48px; --hit:56px; --hit-lg:64px;
+  /* motion: short, ease-out, disabled by reduced-motion / low-power */
+  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:120ms; --t-med:220ms; --t-slow:360ms;
+
+  /* ---- light palette ---- */
+  --bg:#F4F6F8; --surface:#FFFFFF; --surface-2:#EBEFF3; --surface-3:#DFE5EB;
+  --text:#0E1722; --text-2:#3F4B59; --text-3:#5D6977; --line:#D3DAE2; --line-strong:#B5C0CC;
+  --sos:#C4142C; --sos-press:#A30F23; --sos-ring:rgba(196,20,44,.18); --on-sos:#FFFFFF;
+  --primary:#0B5CD5; --primary-press:#0848AB; --on-primary:#FFFFFF; --primary-soft:#E2ECFC;
+  --ok:#177A36; --ok-soft:#E2F4E7; --warn:#8F5600; --warn-soft:#FDF0D9; --danger:#B3261E; --danger-soft:#FCE7E6;
+  /* section hues (icon chips) */
+  --c-aid:#C4142C;   --c-aid-soft:#FBE4E7;
+  --c-surv:#9A5A00;  --c-surv-soft:#FCEFD8;
+  --c-tools:#0B5CD5; --c-tools-soft:#E2ECFC;
+  --c-map:#14773A;   --c-map-soft:#DFF3E5;
+  --c-med:#6B3FC4;   --c-med-soft:#EDE5FB;
+  --c-check:#00727A; --c-check-soft:#DCF2F3;
+  --shadow-1:0 1px 2px rgba(14,23,34,.06),0 1px 1px rgba(14,23,34,.04);
+  --shadow-2:0 6px 18px rgba(14,23,34,.10),0 2px 4px rgba(14,23,34,.06);
+  --shadow-sos:0 10px 28px rgba(196,20,44,.35);
+  --focus:#0B5CD5;
+  color-scheme:light;
+}
+:root{font-size:calc(16px * var(--ea-scale))}
+/* ---- dark palette (OLED-friendly, not pure black so cards separate) ---- */
+:root[data-theme="dark"],[data-theme="dark"]{
+  --bg:#0B0E12; --surface:#151A20; --surface-2:#1D232B; --surface-3:#28303A;
+  --text:#EEF2F6; --text-2:#BAC4CF; --text-3:#8F9BA8; --line:#28303A; --line-strong:#3A4552;
+  --sos:#E0323F; --sos-press:#C02633; --sos-ring:rgba(224,50,63,.22); --on-sos:#FFFFFF;
+  --primary:#7EB0FF; --primary-press:#A3C7FF; --on-primary:#06204A; --primary-soft:#14263F;
+  --ok:#5CCB7E; --ok-soft:#12291A; --warn:#F2B451; --warn-soft:#2E220D; --danger:#FF8A80; --danger-soft:#33161A;
+  --c-aid:#FF7480;   --c-aid-soft:#3A161C;
+  --c-surv:#F2B451;  --c-surv-soft:#33240C;
+  --c-tools:#7EB0FF; --c-tools-soft:#14263F;
+  --c-map:#5CCB7E;   --c-map-soft:#12291A;
+  --c-med:#B79BFF;   --c-med-soft:#261C3F;
+  --c-check:#4FD1D9; --c-check-soft:#0E2C2E;
+  --shadow-1:none; --shadow-2:0 8px 24px rgba(0,0,0,.45);
+  --shadow-sos:0 10px 30px rgba(224,50,63,.30);
+  --focus:#7EB0FF;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --bg:#0B0E12; --surface:#151A20; --surface-2:#1D232B; --surface-3:#28303A;
+    --text:#EEF2F6; --text-2:#BAC4CF; --text-3:#8F9BA8; --line:#28303A; --line-strong:#3A4552;
+    --sos:#E0323F; --sos-press:#C02633; --sos-ring:rgba(224,50,63,.22);
+    --primary:#7EB0FF; --primary-press:#A3C7FF; --on-primary:#06204A; --primary-soft:#14263F;
+    --ok:#5CCB7E; --ok-soft:#12291A; --warn:#F2B451; --warn-soft:#2E220D; --danger:#FF8A80; --danger-soft:#33161A;
+    --c-aid:#FF7480; --c-aid-soft:#3A161C; --c-surv:#F2B451; --c-surv-soft:#33240C; --c-tools:#7EB0FF; --c-tools-soft:#14263F;
+    --c-map:#5CCB7E; --c-map-soft:#12291A; --c-med:#B79BFF; --c-med-soft:#261C3F; --c-check:#4FD1D9; --c-check-soft:#0E2C2E;
+    --shadow-1:none; --shadow-2:0 8px 24px rgba(0,0,0,.45); --shadow-sos:0 10px 30px rgba(224,50,63,.30); --focus:#7EB0FF;
+    color-scheme:dark;
+  }
+}
+/* Low-power / night: true black, dimmer, no motion (keeps red for SOS). */
+:root[data-power="low"]{ --bg:#000; --surface:#0A0A0A; --surface-2:#121212; --line:#1C1C1C; --text:#C9C9C9; --text-2:#9A9A9A; --text-3:#777; --shadow-2:none; --shadow-sos:none; color-scheme:dark }

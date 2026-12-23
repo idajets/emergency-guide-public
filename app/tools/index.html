@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F6F8">
+<title>Emergency tools</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body class="ea">
+<header class="t-header">
+  <a class="t-back" href="../index.html#/tools" aria-label="Back"><svg class="ea-ic ea-flip" aria-hidden="true" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#i-back"/></svg></a>
+  <h1>Tools</h1>
+  <button id="t-lowpower" class="t-btn t-small" aria-pressed="false">Low power</button>
+</header>
+
+<nav class="t-tabs" role="tablist">
+  <button role="tab" data-tab="checklists" aria-selected="true">Checklists</button>
+  <button role="tab" data-tab="card">My card</button>
+  <button role="tab" data-tab="morse">SOS / Morse</button>
+  <button role="tab" data-tab="reader">Morse reader</button>
+  <button role="tab" data-tab="gps">My location</button>
+  <button role="tab" data-tab="compass">Compass</button>
+  <button role="tab" data-tab="whistle">Whistle</button>
+  <button role="tab" data-tab="light">Flashlight</button>
+  <button role="tab" data-tab="timer">Timer</button>
+  <button role="tab" data-tab="convert">Converters</button>
+  <button role="tab" data-tab="radio">Radio</button>
+</nav>
+
+<main>
+<!-- CHECKLISTS -->
+<section id="tab-checklists" class="t-panel">
+  <div class="t-row" id="cl-picker"></div>
+  <p class="t-muted" id="cl-progress"></p>
+  <div id="cl-list"></div>
+  <button class="t-btn t-danger" id="cl-reset">Clear ticks on this list</button>
+  <p class="t-source" id="cl-source"></p>
+</section>
+
+<!-- EMERGENCY CARD -->
+<section id="tab-card" class="t-panel" hidden>
+  <p class="t-note">Saved only on this device, not encrypted and never sent anywhere. Anyone who can open this phone can read it.</p>
+  <div id="card-view" data-no-i18n class="t-card-view" hidden></div>
+  <form id="card-form" autocomplete="off"></form>
+  <div class="t-row">
+    <button class="t-btn t-primary" id="card-save">Save</button>
+    <button class="t-btn" id="card-show">Show card (for helpers)</button>
+    <button class="t-btn t-danger" id="card-delete">Delete card</button>
+  </div>
+  <p class="t-muted" id="card-status" role="status"></p>
+</section>
+
+<!-- MORSE / SOS -->
+<section id="tab-morse" class="t-panel" hidden>
+  <button class="t-btn t-big t-primary" id="m-sos">Flash SOS</button>
+  <label class="t-label" for="m-text">Message</label>
+  <input id="m-text" class="t-input" type="text" maxlength="60" placeholder="e.g. HELP 3 PEOPLE">
+  <p class="t-morse" id="m-code" data-no-i18n aria-live="polite"></p>
+  <div class="t-row">
+    <button class="t-btn" id="m-send">Send message</button>
+    <button class="t-btn t-danger" id="m-stop">Stop</button>
+  </div>
+  <fieldset class="t-fieldset">
+    <legend>Signal with</legend>
+    <label><input type="checkbox" id="m-flash" checked> Screen flash</label>
+    <label><input type="checkbox" id="m-torch"> Phone torch (LED)</label>
+    <label><input type="checkbox" id="m-sound"> Sound</label>
+    <label><input type="checkbox" id="m-vibrate"> Vibration</label>
+    <label><input type="checkbox" id="m-repeat" checked> Repeat</label>
+  </fieldset>
+  <label class="t-label" for="m-speed">Speed (dot length): <span id="m-speed-val">250</span> ms</label>
+  <input id="m-speed" type="range" min="100" max="600" step="25" value="250">
+  <p class="t-muted">SOS is ··· ––– ··· . A dash is three dots long. Hold the screen towards rescuers. Warning: flashing light can trigger seizures in people with photosensitive epilepsy.</p>
+  <details><summary>Morse alphabet</summary><div id="m-table" data-no-i18n class="t-grid"></div></details>
+</section>
+
+<!-- MORSE READER + TRAINER -->
+<section id="tab-reader" class="t-panel" hidden>
+  <div class="t-row" id="rd-src">
+    <button class="t-btn t-primary" data-src="tap">Tap</button>
+    <button class="t-btn" data-src="mic">Listen (beeps)</button>
+    <button class="t-btn" data-src="cam">Watch (light)</button>
+  </div>
+  <p class="t-muted" id="rd-hint">Press and hold the pad for each dot or dash. Short press = dot, long press = dash.</p>
+  <button class="t-pad" id="rd-pad" aria-label="Morse key">KEY</button>
+  <div class="t-meter" aria-hidden="true"><div id="rd-level"></div><span id="rd-thr"></span></div>
+  <video id="rd-video" class="t-video" playsinline muted hidden></video>
+  <p class="t-muted">Signal: <b id="rd-state">off</b> · dot ≈ <span id="rd-unit" data-no-i18n>–</span> ms</p>
+  <p class="t-label">Symbols</p>
+  <p class="t-morse" id="rd-sym" data-no-i18n></p>
+  <p class="t-label">Decoded text</p>
+  <p class="t-decoded" id="rd-out" data-no-i18n aria-live="polite"></p>
+  <div class="t-row">
+    <button class="t-btn" id="rd-stop">Stop listening</button>
+    <button class="t-btn t-danger" id="rd-clear">Clear</button>
+  </div>
+  <p class="t-muted" id="rd-err" role="status"></p>
+  <details class="t-trainer"><summary>Trainer</summary>
+    <p class="t-muted">Listen to or read the letter, then key it on the pad above in Tap mode.</p>
+    <p class="t-clock" id="tr-letter" data-no-i18n>?</p>
+    <div class="t-row">
+      <button class="t-btn t-primary" id="tr-next">New letter</button>
+      <button class="t-btn" id="tr-play">Play it</button>
+      <label class="t-fieldset" style="margin:0"><input type="checkbox" id="tr-show" checked> Show code</label>
+    </div>
+    <p class="t-morse" id="tr-code" data-no-i18n></p>
+    <p id="tr-result" aria-live="polite"></p>
+    <p class="t-muted">Score: <span id="tr-score">0 / 0</span></p>
+  </details>
+</section>
+
+<!-- GPS -->
+<section id="tab-gps" class="t-panel" hidden>
+  <p class="t-note">GPS works without internet or mobile signal. Outdoors with a clear sky it is fastest. Read these numbers to 112 if you can't say where you are.</p>
+  <button class="t-btn t-big t-primary" id="g-start">Find my location</button>
+  <div id="g-out" class="t-gps" aria-live="polite"></div>
+  <p class="t-muted" id="g-status" role="status"></p>
+</section>
+
+<!-- COMPASS + LEVEL -->
+<section id="tab-compass" class="t-panel" hidden>
+  <button class="t-btn t-big t-primary" id="c-start">Start compass</button>
+  <div class="t-compass"><div class="t-rose" id="c-rose"><span class="n">N</span><span class="e">E</span><span class="s">S</span><span class="w">W</span></div><div class="t-needle"></div></div>
+  <p class="t-clock" id="c-deg" data-no-i18n>–</p>
+  <p class="t-muted">Hold the phone flat and away from metal, magnets and cars. If it seems wrong, move the phone in a figure of eight to calibrate. Phone compasses can be several degrees off, so use a real compass for navigation if you have one.</p>
+  <h2>Level</h2>
+  <div class="t-level"><div class="t-bubble" id="c-bubble"></div></div>
+  <p class="t-muted" id="c-tilt">Tilt: –</p>
+  <p class="t-muted" id="c-err" role="status"></p>
+</section>
+
+<!-- WHISTLE -->
+<section id="tab-whistle" class="t-panel" hidden>
+  <button class="t-btn t-big t-primary" id="w-sos">Distress signal (3 blasts, repeat)</button>
+  <button class="t-btn t-big" id="w-hold">Hold for a long blast</button>
+  <button class="t-btn t-danger" id="w-stop">Stop</button>
+  <p class="t-muted">Three blasts is a widely recognised call for help. Turn the phone volume all the way up. A real whistle is much louder and uses no battery, so pack one in your go-bag.</p>
+</section>
+
+<!-- FLASHLIGHT -->
+<section id="tab-light" class="t-panel" hidden>
+  <button class="t-btn t-big t-primary" id="l-torch" aria-pressed="false">Phone torch (LED)</button>
+  <p class="t-muted" id="l-torch-msg" role="status"></p>
+  <div class="t-row">
+    <button class="t-btn t-big" id="l-white">White screen</button>
+    <button class="t-btn t-big" id="l-red">Red screen</button>
+  </div>
+  <label class="t-label" for="l-level">Brightness: <span id="l-level-val">100</span>%</label>
+  <input id="l-level" type="range" min="10" max="100" step="10" value="100">
+  <p class="t-muted">Turn the phone's own brightness up for more light. Red light keeps your night vision and uses less battery on OLED screens. The screen stays on while the light is on. Tap the light to turn it off.</p>
+</section>
+<div id="l-screen" class="t-light" hidden role="button" aria-label="Tap to turn off light"></div>
+<div id="m-screen" class="t-light t-flash" hidden role="button" aria-label="Tap to stop signal"></div>
+
+<!-- TIMER -->
+<section id="tab-timer" class="t-panel" hidden>
+  <p class="t-clock" id="tm-display">00:00</p>
+  <div class="t-row" id="tm-presets"></div>
+  <div class="t-row">
+    <label class="t-label">Minutes <input id="tm-min" class="t-input t-num" type="number" min="0" max="999" value="0"></label>
+    <label class="t-label">Seconds <input id="tm-sec" class="t-input t-num" type="number" min="0" max="59" value="0"></label>
+  </div>
+  <div class="t-row">
+    <button class="t-btn t-primary" id="tm-start">Start countdown</button>
+    <button class="t-btn" id="tm-stopwatch">Stopwatch</button>
+    <button class="t-btn" id="tm-pause">Pause</button>
+    <button class="t-btn t-danger" id="tm-reset">Reset</button>
+  </div>
+  <p class="t-muted">Keep this screen open: phones may pause timers in the background. Useful for timing contractions, medicine doses, water boiling or a pulse count (count beats for 15 seconds, then multiply by 4).</p>
+</section>
+
+<!-- CONVERTERS -->
+<section id="tab-convert" class="t-panel" hidden>
+  <div id="cv-list" data-no-i18n></div>
+  <p class="t-source">Unit factors are exact SI definitions. Radiation: 1 Sv = 100 rem, 1 Gy = 100 rad.</p>
+</section>
+
+<!-- RADIO -->
+<section id="tab-radio" class="t-panel" hidden>
+  <p class="t-note">In a blackout, a battery or hand-crank radio is the main way to get official warnings. In Germany, tune to your regional public broadcaster (ARD station); warnings also go out via NINA, Cell Broadcast and sirens.</p>
+  <h2>My local stations</h2>
+  <p class="t-muted">Look these up now, while you still have power, and write them in. Saved on this device only.</p>
+  <div id="r-mine"></div>
+  <button class="t-btn" id="r-add">Add a station</button>
+  <h2>Reference</h2>
+  <div id="r-ref"></div>
+  <p class="t-source" id="r-source"></p>
+</section>
+</main>
+<a class="t-footer" href="tel:112" data-dial="112">In an emergency call 112.</a>
+<script src="../design/icons.js"></script>
+<script src="../native.js"></script>
+<script src="../i18n/i18n.js"></script>
+<script src="../i18n/en.js"></script>
+<script src="../i18n/de.js"></script>
+<script src="i18n/de.js"></script>
+<script src="../i18n/readiness.js"></script>
+<script src="../ui.js"></script>
+<script src="../readiness-core.js"></script>
+<script src="../offline.js"></script>
+<script src="tools-i18n.js"></script>
+<script src="tools-data.js"></script>
+<script src="tools.js"></script>
+<script src="tools-v2.js"></script>
+</body>
+</html>

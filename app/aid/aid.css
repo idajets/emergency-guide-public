@@ -1,0 +1,40 @@
+/* First aid flows + CPR mode on design system v1 (tokens.css, components.css, ../styles.css). */
+#a-main{padding-bottom:calc(var(--sp-6) + env(safe-area-inset-bottom))}
+.a-call{min-height:var(--hit-min);padding:0 var(--sp-4);border-radius:var(--r-pill);font-size:var(--fs-md)}
+.a-narr{align-self:flex-start;cursor:pointer;min-height:var(--hit-min);font:inherit;font-size:var(--fs-sm);font-weight:700}
+.a-narr.on{color:var(--primary);background:var(--primary-soft);border-color:transparent}
+.ea-step.hue-surv .k{color:var(--c-surv)}.ea-step.hue-surv .k .n{background:var(--c-surv)}
+.ea-step .k .n .ea-ic{color:#fff}
+.ea-step h2{font-size:var(--fs-xl)}
+.a-steps{margin:0;padding-inline-start:1.3em;font-size:var(--fs-lg);line-height:1.45;color:var(--text-2)}
+.a-steps li{margin:.35em 0}.a-steps li::marker{font-weight:800;color:var(--text)}
+.a-opts{display:flex;flex-direction:column;gap:var(--sp-3)}
+.a-opt{background:var(--surface);color:var(--text);border-color:var(--line-strong);text-align:center;line-height:1.25;padding:var(--sp-3) var(--sp-4)}
+.a-opt.yes{border-color:var(--ok);border-width:2px}
+.a-opt.no{border-color:var(--sos);border-width:2px}
+.a-figs{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.a-fig{flex:1 1 220px;margin:0;background:var(--surface-2);border-radius:var(--r-md);padding:var(--sp-2)}
+.a-fig img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:var(--r-sm);background:#fff}
+.a-fig figcaption{font-size:var(--fs-xs);color:var(--text-2);margin-top:6px;font-weight:600}
+
+/* CPR mode: big dark screen, beat in the middle, controls in the thumb zone */
+body.cpr-dark{background:#05070A}
+body.cpr-dark .ea-appbar{background:#05070A}
+.cpr-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-3)}
+.cpr-wrap>.ea-seg{width:100%}
+.cpr-first{width:100%;display:grid;grid-template-columns:auto 1fr;gap:var(--sp-3);align-items:center;text-align:start;padding:var(--sp-4);border-radius:var(--r-lg);background:var(--danger-soft);border:1px solid color-mix(in srgb,var(--sos) 50%,transparent)}
+.cpr-first .ic{color:var(--danger)}.cpr-first b{font-size:var(--fs-lg);line-height:1.25}
+.cpr-first .ea-btn{grid-column:1/-1}
+.cpr-beat{width:min(76vw,300px);aspect-ratio:1;border-radius:50%;border:8px solid var(--sos);background:transparent;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font:inherit;font-size:5rem;font-weight:850;line-height:1;user-select:none;cursor:pointer;transition:background 80ms linear}
+.cpr-beat small{font-size:var(--fs-md);font-weight:700;color:var(--text-2);margin-top:var(--sp-2);padding:0 var(--sp-5)}
+.cpr-beat .ea-ic.lg{width:72px;height:72px;color:var(--sos)}
+.cpr-beat.pulse{background:var(--sos);color:#fff}.cpr-beat.pulse small{color:#fff}
+.cpr-beat.breaths{border-color:var(--primary);font-size:var(--fs-xl);padding:var(--sp-6)}
+.cpr-msg{font-size:var(--fs-lg);font-weight:800;min-height:1.6em}
+.cpr-time{font-size:var(--fs-xl);font-weight:800;color:var(--text-2)}
+.cpr-swap{display:inline-block;background:var(--warn);color:#000;border-radius:var(--r-md);padding:var(--sp-2) var(--sp-4)}
+.cpr-opts{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center}
+.cpr-opts .ea-chip{min-height:var(--hit-min);cursor:pointer;font:inherit;font-size:var(--fs-sm);font-weight:700;padding:0 var(--sp-4)}
+.cpr-opts .ea-chip.on{color:var(--primary);background:var(--primary-soft);border-color:transparent}
+.cpr-hint{color:var(--text-2);font-size:var(--fs-md);text-align:start;margin:0;align-self:stretch}

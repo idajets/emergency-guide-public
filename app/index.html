@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; media-src 'self' blob:">
+<meta name="theme-color" content="#F4F6F8">
+<meta name="color-scheme" content="light dark">
+<title>Emergency Guide</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="design/tokens.css">
+<link rel="stylesheet" href="design/components.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="ea">
+<div id="main" class="ea-screen" tabindex="-1"></div>
+<nav class="ea-nav" id="nav" aria-label="Main">
+  <a id="nav-home" href="#/"><span class="pill"><svg class="ea-ic" aria-hidden="true"><use href="#i-home"/></svg></span><span class="l">Home</span></a>
+  <a id="nav-guides" href="#/guides"><span class="pill"><svg class="ea-ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="l">Guides</span></a>
+  <a id="nav-tools" href="#/tools"><span class="pill"><svg class="ea-ic" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="l">Tools</span></a>
+  <a id="nav-map" href="#/map"><span class="pill"><svg class="ea-ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="l">Map</span></a>
+</nav>
+<noscript><p style="padding:1rem">Please enable JavaScript. In an emergency call 112.</p></noscript>
+<script src="design/icons.js"></script>
+<script src="native.js"></script>
+<script src="i18n/i18n.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/de.js"></script>
+<script src="data/countries.js"></script>
+<script src="i18n/readiness.js"></script>
+<script src="ui.js"></script>
+<script src="readiness-core.js"></script>
+<script src="offline.js"></script>
+<script src="../content/bundle.js"></script>
+<script src="aid/flows-medical.js"></script>
+<script src="aid/flows-medical-2.js"></script>
+<script src="aid/flows-survival.js"></script>
+<script src="aid/flows-urgent.js"></script>
+<script src="md.js"></script>
+<script src="screens/log-store.js"></script>
+<script src="screens/tools.js"></script>
+<script src="screens/medid.js"></script>
+<script src="screens/fall.js"></script>
+<script src="screens/readiness.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

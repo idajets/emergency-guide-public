@@ -1,0 +1,10 @@
+[
+  {"id": "medical", "icon": "✚", "order": 1, "title": {"en": "First aid", "de": "Erste Hilfe"}},
+  {"id": "nuclear", "icon": "☢", "order": 2, "title": {"en": "Nuclear & radiation", "de": "Atom & Strahlung"}, "pages": ["nuclear-radiation", "radiation-health"]},
+  {"id": "blackout", "icon": "⚡", "order": 3, "title": {"en": "Blackout & power", "de": "Stromausfall"}, "pages": ["blackout-power"]},
+  {"id": "water-food", "icon": "💧", "order": 4, "title": {"en": "Water, food & hygiene", "de": "Wasser, Essen & Hygiene"}, "pages": ["water", "food", "sanitation"]},
+  {"id": "shelter", "icon": "🏠", "order": 5, "title": {"en": "Shelter & heat", "de": "Unterkunft & Wärme"}, "pages": ["shelter-heat"]},
+  {"id": "disasters", "icon": "🌊", "order": 6, "title": {"en": "Fire, flood, storm, quake, chemical", "de": "Feuer, Flut, Sturm, Beben, Chemie"}, "pages": ["fire", "flood", "storm", "earthquake", "chemical"]},
+  {"id": "germany", "icon": "🇩🇪", "order": 7, "title": {"en": "Germany: numbers & warnings", "de": "Deutschland: Notrufe & Warnungen"}, "pages": ["germany-quick-info"]},
+  {"id": "evacuate", "icon": "🎒", "order": 8, "title": {"en": "Evacuate & stay in touch", "de": "Evakuierung & Kommunikation"}, "pages": ["evacuation", "communication"]}
+]
